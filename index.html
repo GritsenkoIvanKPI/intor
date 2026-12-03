@@ -419,6 +419,26 @@
     .hs-dot.is-active .hs-fill { animation: none; transform: scaleX(1); }
   }
 
+
+  /* Hero on phones: the whole first screen fits the viewport; the photo takes the height left over */
+  @media (max-width: 767px) {
+    .hero-slider { display: flex; flex-direction: column; min-height: max(480px, calc(100vh - 73px)); min-height: max(480px, calc(100svh - 73px)); }
+    .hero-slider .hs-media { flex: 1 1 auto; min-height: 170px; aspect-ratio: auto !important; }
+    .hero-slider .hs-copy { flex: none; padding-top: 24px; padding-bottom: 28px; }
+    .hero-slider .h-hero { font-size: 34px; line-height: 1.08; }
+    .hero-slider .hs-text p { font-size: 16px; line-height: 1.6; margin-top: 12px; }
+    .hero-slider .hs-ctas { margin-top: 20px; gap: 20px; }
+  }
+  @media (max-width: 359px) {
+    .hero-slider .h-hero { font-size: 30px; }
+    .hero-slider .hs-text p { font-size: 15px; }
+    .hero-slider .hs-copy { padding-left: 20px; padding-right: 20px; padding-top: 20px; padding-bottom: 22px; }
+    .hero-slider .hs-media { min-height: 150px; }
+    .hero-slider .hs-ctas { gap: 16px; flex-wrap: nowrap; }
+    .hero-slider .hs-ctas .btn { padding: 0 16px; letter-spacing: .1em; }
+    .hero-slider .hs-ctas .link-arrow { letter-spacing: .1em; white-space: nowrap; }
+  }
+
   /* Hero */
   .hero-band { position: absolute; left: 0; right: 0; top: 0; height: 62%; background: #fff; }
   .dot-field { background-image: radial-gradient(rgba(12, 23, 39, .16) 1px, transparent 1.2px); background-size: 7px 7px; }
@@ -536,7 +556,6 @@
     <nav class="hidden lg:block" aria-label="Primary">
       <ul class="flex items-center gap-5 xl:gap-9">
         <li><a href="#about" class="hnav-link" data-nav="about">About</a></li>
-        <li><a href="#focus" class="hnav-link" data-nav="focus">Focus</a></li>
         <li><a href="#approach" class="hnav-link" data-nav="approach">Approach</a></li>
         <li><a href="#projects" class="hnav-link" data-nav="projects">Projects</a></li>
         <li><a href="#services" class="hnav-link" data-nav="services">Services</a></li>
@@ -555,13 +574,12 @@
   <div id="mnav" class="mnav lg:hidden">
     <nav class="max-w-[1320px] mx-auto px-5 md:px-6 lg:px-10 pt-2 pb-8 flex flex-col" aria-label="Mobile">
       <a href="#about" class="mnav-link"><span class="mnav-num">01</span>About Us</a>
-      <a href="#focus" class="mnav-link"><span class="mnav-num">02</span>Our Focus</a>
-      <a href="#approach" class="mnav-link"><span class="mnav-num">03</span>Our Approach</a>
-      <a href="#projects" class="mnav-link"><span class="mnav-num">04</span>Projects</a>
-      <a href="#services" class="mnav-link"><span class="mnav-num">05</span>Services</a>
-      <a href="#land" class="mnav-link"><span class="mnav-num">06</span>Land Development</a>
-      <a href="#development" class="mnav-link"><span class="mnav-num">07</span>Data Center Development</a>
-      <a href="#founder" class="mnav-link"><span class="mnav-num">08</span>Founder</a>
+      <a href="#approach" class="mnav-link"><span class="mnav-num">02</span>Our Approach</a>
+      <a href="#projects" class="mnav-link"><span class="mnav-num">03</span>Projects</a>
+      <a href="#services" class="mnav-link"><span class="mnav-num">04</span>Services</a>
+      <a href="#land" class="mnav-link"><span class="mnav-num">05</span>Land Development</a>
+      <a href="#development" class="mnav-link"><span class="mnav-num">06</span>Data Center Development</a>
+      <a href="#founder" class="mnav-link"><span class="mnav-num">07</span>Founder</a>
       <a href="#contact" class="btn btn-accent mt-8 sm:hidden">Contact</a>
     </nav>
   </div>
@@ -575,7 +593,7 @@
   <div class="hidden md:block absolute left-0 top-[34%] w-[38%] h-[30%] dot-field opacity-60" aria-hidden="true"></div>
   <div class="relative max-w-[1320px] mx-auto px-0 md:px-6 lg:px-10 pt-0 md:pt-6">
     <div class="hero-slider surface-floating grid lg:grid-cols-[minmax(0,5fr)_minmax(0,9fr)]" id="heroSlider" aria-roledescription="carousel" aria-label="Intor at a glance">
-      <div class="order-2 lg:order-1 px-6 py-10 md:px-12 md:py-14 lg:px-10 xl:px-14 flex flex-col justify-center">
+      <div class="hs-copy order-2 lg:order-1 px-6 py-10 md:px-12 md:py-14 lg:px-10 xl:px-14 flex flex-col justify-center">
         <div class="hs-texts reveal d1">
           <div class="hs-text is-active" role="group" aria-roledescription="slide" aria-label="1 of 4">
             <h1 id="hero-title" class="t-display h-hero text-ink">The ground beneath intelligence.</h1>
@@ -594,7 +612,7 @@
             <p class="t-serif text-[18px] leading-[1.65] text-[#333] mt-6">We build turnkey, contract the full capacity to an international tenant for five to ten years, and stay on to operate, maintain and protect the site.</p>
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-6 mt-8 reveal d2">
+        <div class="hs-ctas flex flex-wrap items-center gap-6 mt-8 reveal d2">
           <a href="#about" class="btn btn-dark">Discover Intor</a>
           <a href="#projects" class="link-arrow t-label">View projects <span class="arr" aria-hidden="true">&rarr;</span></a>
         </div>
@@ -712,7 +730,7 @@
 </section>
 
 <!-- ================= 4. OUR FOCUS ================= -->
-<section id="focus" class="module bg-white" aria-labelledby="focus-title">
+<section id="focus" data-nav-group="about" class="module bg-white" aria-labelledby="focus-title">
   <div class="max-w-site mx-auto grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-12 lg:gap-20 items-center">
     <div>
       <h2 id="focus-title" class="t-title h-section reveal d1">We build one kind of building.</h2>
@@ -749,7 +767,7 @@
 </section>
 
 <!-- ================= 5. WORLD STANDARDS ================= -->
-<section id="standards" data-nav-group="focus" class="module dark-field grain text-white overflow-hidden" aria-labelledby="std-title">
+<section id="standards" data-nav-group="about" class="module dark-field grain text-white overflow-hidden" aria-labelledby="std-title">
   <div class="relative z-[1] max-w-site mx-auto">
     <div class="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 lg:gap-20">
       <div>
@@ -1365,16 +1383,15 @@
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-0 sm:gap-8 mt-8 sm:mt-10">
           <ul class="space-y-0 lg:space-y-6">
             <li><a href="#about" class="nav-link !text-white t-label">About Us</a></li>
-            <li><a href="#focus" class="nav-link !text-white t-label">Our Focus</a></li>
             <li><a href="#approach" class="nav-link !text-white t-label">Our Approach</a></li>
+            <li><a href="#projects" class="nav-link !text-white t-label">Projects</a></li>
           </ul>
           <ul class="space-y-0 lg:space-y-6">
-            <li><a href="#projects" class="nav-link !text-white t-label">Projects</a></li>
             <li><a href="#services" class="nav-link !text-white t-label">Services</a></li>
             <li><a href="#land" class="nav-link !text-white t-label">Land Development</a></li>
+            <li><a href="#development" class="nav-link !text-white t-label">DC Development</a></li>
           </ul>
           <ul class="space-y-0 lg:space-y-6 sm:border-l sm:border-white/15 sm:pl-8">
-            <li><a href="#development" class="nav-link !text-white t-label">DC Development</a></li>
             <li><a href="#founder" class="nav-link !text-white t-label">Founder</a></li>
             <li><a href="#contact" class="nav-link !text-white t-label">Contact</a></li>
           </ul>
