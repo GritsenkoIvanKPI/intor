@@ -292,6 +292,67 @@
   @media (min-width: 768px) { .platforms { padding: 48px; } }
   @media (min-width: 1024px) { .plat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .platforms { padding: 56px; } }
 
+
+  /* Land development: five-step path */
+  .ld-steps { display: grid; gap: 0; }
+  .ld-step { position: relative; padding: 0 0 36px 36px; border-left: 1px solid var(--line); margin-left: 5px; }
+  .ld-step:last-child { padding-bottom: 0; border-left-color: transparent; }
+  .ld-mark { position: absolute; left: -6px; top: 4px; width: 11px; height: 11px; background: var(--paper); border: 1.5px solid var(--navy); transition: transform .6s var(--ease-spring); }
+  .ld-mark::after { content: ''; position: absolute; left: 2px; bottom: 2px; width: 4px; height: 4px; background: var(--navy); }
+  .ld-step:hover .ld-mark { transform: rotate(90deg); }
+  .ld-num { display: block; font-family: 'Newsreader', serif; font-style: italic; font-weight: 300; font-size: 18px; color: var(--steel); line-height: 1; }
+  .ld-title { font-size: 24px; line-height: 1.2; margin-top: 10px; }
+  .ld-lead { font-size: 16px; line-height: 1.6; color: #444; margin-top: 10px; }
+  .ld-items { margin-top: 16px; }
+  .ld-items li { font-size: 15px; line-height: 1.5; color: #333; padding: 9px 0; border-top: 1px solid var(--line); }
+  @media (min-width: 1024px) {
+    .ld-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; border-top: 1px solid var(--ink); }
+    .ld-step { padding: 32px 0 0; border-left: 0; margin-left: 0; }
+    .ld-mark { left: 0; top: -6px; }
+    .ld-title { font-size: 21px; min-height: 2.4em; }
+    .ld-lead { font-size: 15px; min-height: 4.8em; }
+    .ld-items li { font-size: 14px; }
+  }
+
+  /* Data center development: tabs on desktop, accordion on phones */
+  .dcd { border-top: 1px solid var(--ink); }
+  .dcd-tab { position: relative; display: flex; align-items: baseline; gap: 16px; width: 100%; min-height: 64px; padding: 18px 40px 18px 0; text-align: left; border-bottom: 1px solid var(--line); cursor: pointer; transition: transform .5s var(--ease-spring); }
+  .dcd-tab:hover { transform: translateX(4px); }
+  .dcd-tab:active { opacity: .7; }
+  .dcd-tab:focus-visible { outline: 2px solid var(--navy); outline-offset: -2px; }
+  .dcd-n { font-family: 'Newsreader', serif; font-style: italic; font-weight: 300; font-size: 17px; color: var(--steel); min-width: 24px; }
+  .dcd-name { font-family: 'Newsreader', serif; font-size: 22px; line-height: 1.25; color: #5b6370; transition: color .3s; }
+  .dcd-item.is-active .dcd-name, .dcd-tab:hover .dcd-name { color: var(--ink); }
+  .dcd-ico { position: absolute; right: 6px; top: 50%; width: 14px; height: 14px; margin-top: -7px; }
+  .dcd-ico::before, .dcd-ico::after { content: ''; position: absolute; left: 0; right: 0; top: 6px; height: 1.5px; background: var(--ink); transition: transform .5s var(--ease-spring); }
+  .dcd-ico::after { transform: rotate(90deg); }
+  .dcd-item.is-active .dcd-ico::after { transform: rotate(0deg); }
+  .dcd-panel { display: none; }
+  .dcd-item.is-active .dcd-panel { display: block; animation: dcdIn .7s var(--ease-out); }
+  .dcd-body { padding: 24px 0 32px; }
+  .dcd-title { display: none; }
+  .dcd-lead { font-size: 18px; line-height: 1.6; color: #333; }
+  .dcd-list { margin-top: 18px; display: grid; }
+  .dcd-list li { position: relative; padding: 10px 0 10px 22px; font-size: 15px; line-height: 1.5; color: #333; border-top: 1px solid var(--line); }
+  .dcd-list li::before { content: ''; position: absolute; left: 0; top: 17px; width: 7px; height: 7px; border: 1px solid var(--navy); }
+  @keyframes dcdIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @media (min-width: 1024px) {
+    .dcd { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: repeat(6, auto) 1fr; column-gap: 56px; border-top: 0; }
+    .dcd-item { display: contents; }
+    .dcd-tab { grid-column: 1; border-bottom: 1px solid var(--line); }
+    .dcd-item:first-child .dcd-tab { border-top: 1px solid var(--ink); }
+    .dcd-item.is-active .dcd-tab::before { content: ''; position: absolute; left: -20px; top: 14px; bottom: 14px; width: 2px; background: var(--ink); }
+    .dcd-ico { display: none; }
+    .dcd-panel { grid-column: 2; grid-row: 1 / span 7; background: #fff; box-shadow: var(--shadow-elevated); align-self: start; }
+    .dcd-body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; padding: 36px 40px 40px; }
+    .dcd-title { display: block; font-size: 28px; line-height: 1.2; }
+    .dcd-lead { font-size: 17px; margin-top: 14px; }
+    .dcd-list { margin-top: 0; }
+    .dcd-list li:first-child { border-top: 0; padding-top: 0; }
+    .dcd-list li:first-child::before { top: 7px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .dcd-item.is-active .dcd-panel { animation: none; } }
+
   /* Surfaces */
   .surface-elevated { background: #fff; box-shadow: var(--shadow-elevated); }
   .surface-floating { background: #fff; box-shadow: var(--shadow-floating); }
@@ -500,7 +561,9 @@
       <a href="#approach" class="mnav-link"><span class="mnav-num">05</span>Our Approach</a>
       <a href="#projects" class="mnav-link"><span class="mnav-num">06</span>Projects</a>
       <a href="#services" class="mnav-link"><span class="mnav-num">07</span>Services</a>
-      <a href="#founder" class="mnav-link"><span class="mnav-num">08</span>Founder</a>
+      <a href="#land" class="mnav-link"><span class="mnav-num">08</span>Land Development</a>
+      <a href="#development" class="mnav-link"><span class="mnav-num">09</span>Data Center Development</a>
+      <a href="#founder" class="mnav-link"><span class="mnav-num">10</span>Founder</a>
       <a href="#contact" class="btn btn-accent mt-8 sm:hidden">Contact</a>
     </nav>
   </div>
@@ -954,7 +1017,248 @@
   </div>
 </section>
 
-<!-- ================= 9. FOUNDER ================= -->
+<!-- ================= 9. LAND DEVELOPMENT ================= -->
+<section id="land" class="module bg-paper" data-nav-group="services" aria-labelledby="land-title">
+  <div class="max-w-site mx-auto">
+    <div class="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-6 lg:gap-20 items-end">
+      <h2 id="land-title" class="t-title h-section reveal d1">Land development for data centers.</h2>
+      <div class="reveal d2">
+        <p class="t-serif text-[18px] leading-[1.7] text-[#333]">Most of a data center&rsquo;s value is decided before construction starts. We take a plot from first search to a site that is cleared, connected and permitted, ready for a builder to move in.</p>
+        <a href="#contact" class="link-arrow t-label mt-5 min-h-[44px]" data-service="Land development">Discuss a site <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+    <ol class="ld-steps mt-12 md:mt-16">
+        <li class="ld-step reveal">
+          <span class="ld-mark" aria-hidden="true"></span>
+          <span class="ld-num">01</span>
+          <h3 class="t-title ld-title">Land acquisition and site selection</h3>
+          <p class="t-serif ld-lead">We find the plot and prove it can carry a data center.</p>
+          <ul class="ld-items">
+            <li>Search for land plots</li>
+            <li>Location analysis</li>
+            <li>Verification of title deeds</li>
+            <li>Assessment of development potential</li>
+          </ul>
+        </li>
+        <li class="ld-step reveal d1">
+          <span class="ld-mark" aria-hidden="true"></span>
+          <span class="ld-num">02</span>
+          <h3 class="t-title ld-title">Power infrastructure</h3>
+          <p class="t-serif ld-lead">Confirmed capacity, a route to the grid and the equipment to receive it.</p>
+          <ul class="ld-items">
+            <li>Analysis of available electrical capacity</li>
+            <li>Grid connection options</li>
+            <li>Substations and transformers</li>
+            <li>Approval of technical specifications</li>
+          </ul>
+        </li>
+        <li class="ld-step reveal d2">
+          <span class="ld-mark" aria-hidden="true"></span>
+          <span class="ld-num">03</span>
+          <h3 class="t-title ld-title">Connectivity</h3>
+          <p class="t-serif ld-lead">Fibre, carriers and backup routes, checked before anything is bought.</p>
+          <ul class="ld-items">
+            <li>Availability of fibre-optic networks</li>
+            <li>Review of telecoms operators</li>
+            <li>Channel redundancy options</li>
+            <li>Analysis of network infrastructure</li>
+          </ul>
+        </li>
+        <li class="ld-step reveal d3">
+          <span class="ld-mark" aria-hidden="true"></span>
+          <span class="ld-num">04</span>
+          <h3 class="t-title ld-title">Engineering and due diligence</h3>
+          <p class="t-serif ld-lead">Ground, water and risk, measured rather than assumed.</p>
+          <ul class="ld-items">
+            <li>Geological surveys</li>
+            <li>Topographical surveying</li>
+            <li>Environmental assessment</li>
+            <li>Water supply and drainage analysis</li>
+            <li>Construction risk assessment</li>
+          </ul>
+        </li>
+        <li class="ld-step reveal">
+          <span class="ld-mark" aria-hidden="true"></span>
+          <span class="ld-num">05</span>
+          <h3 class="t-title ld-title">Permitting and development</h3>
+          <p class="t-serif ld-lead">Zoning, permits and a master plan, until the site is ready to build on.</p>
+          <ul class="ld-items">
+            <li>Land-use zoning</li>
+            <li>Planning permission</li>
+            <li>Preparation of a master plan</li>
+            <li>Site preparation for construction</li>
+          </ul>
+        </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= 10. DATA CENTER DEVELOPMENT ================= -->
+<section id="development" class="module bg-stone" data-nav-group="services" aria-labelledby="dcd-title">
+  <div class="max-w-site mx-auto">
+    <div class="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-6 lg:gap-20 items-end">
+      <h2 id="dcd-title" class="t-title h-section reveal d1">Data center development, end to end.</h2>
+      <div class="reveal d2">
+        <p class="t-serif text-[18px] leading-[1.7] text-[#333]">From the first sketch to the first tenant, and every year after. Clients bring us in for one discipline or for the whole project.</p>
+        <a href="#contact" class="link-arrow t-label mt-5 min-h-[44px]" data-service="Data center development">Discuss a project <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+    <div class="dcd mt-12 md:mt-16 reveal" id="dcdTabs">
+      <div class="dcd-item is-active">
+        <button type="button" class="dcd-tab" id="dcd-t1" aria-controls="dcd-p1" aria-expanded="true">
+          <span class="dcd-n">01</span>
+          <span class="dcd-name">Design and planning</span>
+          <span class="dcd-ico" aria-hidden="true"></span>
+        </button>
+        <div class="dcd-panel" id="dcd-p1" role="region" aria-labelledby="dcd-t1">
+          <div class="media soft aspect-[16/9]">
+            <img width="1400" height="1050" src="assets/img/dcd-design.jpg" alt="Engineering drawings and a scale model of a modular data center on a desk" loading="lazy">
+          </div>
+          <div class="dcd-body">
+            <div class="dcd-intro">
+              <h3 class="t-title dcd-title">Design and planning</h3>
+              <p class="t-serif dcd-lead">A concept sized to the tenant&rsquo;s load and drawn to scale from the first day.</p>
+            </div>
+            <ul class="dcd-list">
+              <li>Development of the data center concept</li>
+              <li>Capacity and scale of the project</li>
+              <li>Architectural and technical design</li>
+              <li>Layout of server rooms</li>
+              <li>Modular and scalable solutions</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="dcd-item">
+        <button type="button" class="dcd-tab" id="dcd-t2" aria-controls="dcd-p2" aria-expanded="false">
+          <span class="dcd-n">02</span>
+          <span class="dcd-name">Power and electrical</span>
+          <span class="dcd-ico" aria-hidden="true"></span>
+        </button>
+        <div class="dcd-panel" id="dcd-p2" role="region" aria-labelledby="dcd-t2">
+          <div class="media soft aspect-[16/9]">
+            <img width="1400" height="1050" src="assets/img/dcd-power.jpg" alt="Row of switchgear and UPS cabinets in a data center electrical room" loading="lazy">
+          </div>
+          <div class="dcd-body">
+            <div class="dcd-intro">
+              <h3 class="t-title dcd-title">Power and electrical</h3>
+              <p class="t-serif dcd-lead">Redundant power from the substation all the way to the rack.</p>
+            </div>
+            <ul class="dcd-list">
+              <li>Design of power supply systems</li>
+              <li>Power redundancy (N+1, 2N)</li>
+              <li>Transformers and switchgear</li>
+              <li>Diesel generators and UPS systems</li>
+              <li>Integration with renewable energy</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="dcd-item">
+        <button type="button" class="dcd-tab" id="dcd-t3" aria-controls="dcd-p3" aria-expanded="false">
+          <span class="dcd-n">03</span>
+          <span class="dcd-name">Cooling and climate control</span>
+          <span class="dcd-ico" aria-hidden="true"></span>
+        </button>
+        <div class="dcd-panel" id="dcd-p3" role="region" aria-labelledby="dcd-t3">
+          <div class="media soft aspect-[16/9]">
+            <img width="1400" height="1050" src="assets/img/dcd-cooling.jpg" alt="Dry coolers and chillers on a data center roof at dusk" loading="lazy">
+          </div>
+          <div class="dcd-body">
+            <div class="dcd-intro">
+              <h3 class="t-title dcd-title">Cooling and climate control</h3>
+              <p class="t-serif dcd-lead">Air or liquid, sized for the heat of AI and HPC, tuned for a low PUE.</p>
+            </div>
+            <ul class="dcd-list">
+              <li>Design of cooling systems</li>
+              <li>Air and liquid cooling</li>
+              <li>Climate control systems</li>
+              <li>Energy efficiency optimisation (PUE)</li>
+              <li>Infrastructure for AI and HPC</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="dcd-item">
+        <button type="button" class="dcd-tab" id="dcd-t4" aria-controls="dcd-p4" aria-expanded="false">
+          <span class="dcd-n">04</span>
+          <span class="dcd-name">IT infrastructure and connectivity</span>
+          <span class="dcd-ico" aria-hidden="true"></span>
+        </button>
+        <div class="dcd-panel" id="dcd-p4" role="region" aria-labelledby="dcd-t4">
+          <div class="media soft aspect-[16/9]">
+            <img width="1400" height="1050" src="assets/img/dcd-it.jpg" alt="Fibre-optic patch cables connected to network equipment in a rack" loading="lazy">
+          </div>
+          <div class="dcd-body">
+            <div class="dcd-intro">
+              <h3 class="t-title dcd-title">IT infrastructure and connectivity</h3>
+              <p class="t-serif dcd-lead">The network, fibre and rack space that tenants move into.</p>
+            </div>
+            <ul class="dcd-list">
+              <li>Server and network infrastructure</li>
+              <li>Fibre-optic and telecoms connections</li>
+              <li>Communication channel redundancy</li>
+              <li>Infrastructure for cloud, AI and HPC</li>
+              <li>Rack space and colocation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="dcd-item">
+        <button type="button" class="dcd-tab" id="dcd-t5" aria-controls="dcd-p5" aria-expanded="false">
+          <span class="dcd-n">05</span>
+          <span class="dcd-name">Construction and commissioning</span>
+          <span class="dcd-ico" aria-hidden="true"></span>
+        </button>
+        <div class="dcd-panel" id="dcd-p5" role="region" aria-labelledby="dcd-t5">
+          <div class="media soft aspect-[16/9]">
+            <img width="1400" height="1050" src="assets/img/dcd-build.jpg" alt="Engineers in hard hats commissioning a new data center hall" loading="lazy">
+          </div>
+          <div class="dcd-body">
+            <div class="dcd-intro">
+              <h3 class="t-title dcd-title">Construction and commissioning</h3>
+              <p class="t-serif dcd-lead">One team manages the build, tests every system and hands over a working facility.</p>
+            </div>
+            <ul class="dcd-list">
+              <li>Construction management</li>
+              <li>Installation of building services</li>
+              <li>Equipment installation and integration</li>
+              <li>Testing and commissioning</li>
+              <li>Preparation for commercial operation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="dcd-item">
+        <button type="button" class="dcd-tab" id="dcd-t6" aria-controls="dcd-p6" aria-expanded="false">
+          <span class="dcd-n">06</span>
+          <span class="dcd-name">Operations and facility management</span>
+          <span class="dcd-ico" aria-hidden="true"></span>
+        </button>
+        <div class="dcd-panel" id="dcd-p6" role="region" aria-labelledby="dcd-t6">
+          <div class="media soft aspect-[16/9]">
+            <img width="1400" height="1050" src="assets/img/dcd-ops.jpg" alt="Operator monitoring a data center from a network operations centre" loading="lazy">
+          </div>
+          <div class="dcd-body">
+            <div class="dcd-intro">
+              <h3 class="t-title dcd-title">Operations and facility management</h3>
+              <p class="t-serif dcd-lead">Steady, round-the-clock operation once the doors open.</p>
+            </div>
+            <ul class="dcd-list">
+              <li>Data center maintenance</li>
+              <li>Monitoring of building services</li>
+              <li>Energy consumption management</li>
+              <li>Physical security and access control</li>
+              <li>Uninterrupted 24/7 operation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 11. FOUNDER ================= -->
 <section id="founder" class="module dark-field grain text-white overflow-hidden" aria-labelledby="founder-title">
   <div class="relative z-[1] max-w-site mx-auto grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 lg:gap-20 items-center">
     <figure class="reveal">
@@ -990,7 +1294,7 @@
   </div>
 </section>
 
-<!-- ================= 10. CONTACT ================= -->
+<!-- ================= 12. CONTACT ================= -->
 <section id="contact" class="module bg-stone" aria-labelledby="contact-title">
   <div class="max-w-site mx-auto grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 lg:gap-20">
     <div>
@@ -1041,7 +1345,7 @@
 
 </main>
 
-<!-- ================= 11. FOOTER ================= -->
+<!-- ================= 13. FOOTER ================= -->
 <footer class="dark-field grain relative text-white px-5 md:px-10 pt-16 md:pt-20 pb-8 overflow-hidden">
   <div class="relative z-[1] max-w-site mx-auto">
     <a href="#top" class="logo inverse lg" aria-label="Intor — back to top">
@@ -1073,6 +1377,8 @@
             <li><a href="#services" class="nav-link !text-white t-label">Services</a></li>
           </ul>
           <ul class="space-y-0 lg:space-y-6 sm:border-l sm:border-white/15 sm:pl-8">
+            <li><a href="#land" class="nav-link !text-white t-label">Land Development</a></li>
+            <li><a href="#development" class="nav-link !text-white t-label">DC Development</a></li>
             <li><a href="#founder" class="nav-link !text-white t-label">Founder</a></li>
             <li><a href="#contact" class="nav-link !text-white t-label">Contact</a></li>
           </ul>
@@ -1161,9 +1467,10 @@
   const navLinks = [...document.querySelectorAll('.hnav-link')];
   const spy = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) return;
-    navLinks.forEach(l => { const on = l.dataset.nav === e.target.id; l.classList.toggle('is-active', on); on ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'); });
+    navLinks.forEach(l => { const on = l.dataset.nav === (e.target.dataset.navGroup || e.target.id); l.classList.toggle('is-active', on); on ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'); });
   }), { rootMargin: '-45% 0px -50% 0px' });
   navLinks.forEach(l => { const sec = document.getElementById(l.dataset.nav); if (sec) spy.observe(sec); });
+  document.querySelectorAll('[data-nav-group]').forEach(sec => spy.observe(sec));
   mnav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mnav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', 'Open menu'); }));
 
 
@@ -1172,6 +1479,37 @@
     const msg = document.getElementById('f-msg');
     if (msg && !msg.value.trim()) msg.value = 'I am interested in: ' + a.dataset.service + '.\n\n';
   }));
+
+
+  // Data center development: tabs on desktop, accordion on phones
+  (function () {
+    const root = document.getElementById('dcdTabs');
+    if (!root) return;
+    const items = [...root.querySelectorAll('.dcd-item')];
+    const tabs = items.map(i => i.querySelector('.dcd-tab'));
+    const wide = window.matchMedia('(min-width: 1024px)');
+    const set = (idx, open) => items.forEach((it, k) => {
+      const on = k === idx && open;
+      it.classList.toggle('is-active', on);
+      tabs[k].setAttribute('aria-expanded', on ? 'true' : 'false');
+    });
+    tabs.forEach((t, k) => {
+      t.addEventListener('click', () => {
+        const isOpen = items[k].classList.contains('is-active');
+        if (wide.matches) { set(k, true); return; }
+        set(k, !isOpen);
+        if (!isOpen && t.getBoundingClientRect().top < 80) t.scrollIntoView({ block: 'start' });
+      });
+      t.addEventListener('keydown', e => {
+        if (!wide.matches || !['ArrowDown', 'ArrowUp'].includes(e.key)) return;
+        e.preventDefault();
+        const n = (k + (e.key === 'ArrowDown' ? 1 : -1) + tabs.length) % tabs.length;
+        tabs[n].focus(); set(n, true);
+      });
+    });
+    // Desktop always shows one panel
+    wide.addEventListener('change', () => { if (wide.matches && !items.some(i => i.classList.contains('is-active'))) set(0, true); });
+  })();
 
   // Reveal
   const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
