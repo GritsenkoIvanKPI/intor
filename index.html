@@ -315,7 +315,7 @@
   }
 
   /* Data center development: tabs on desktop, accordion on phones */
-  .dcd { border-top: 1px solid var(--ink); }
+  .dcd { border-top: 1px solid var(--line); }
   .dcd-tab { position: relative; display: flex; align-items: baseline; gap: 16px; width: 100%; min-height: 64px; padding: 18px 40px 18px 0; text-align: left; border-bottom: 1px solid var(--line); cursor: pointer; transition: transform .5s var(--ease-spring); }
   .dcd-tab:hover { transform: translateX(4px); }
   .dcd-tab:active { opacity: .7; }
@@ -340,7 +340,7 @@
     .dcd { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: repeat(6, auto) 1fr; column-gap: 56px; border-top: 0; }
     .dcd-item { display: contents; }
     .dcd-tab { grid-column: 1; border-bottom: 1px solid var(--line); }
-    .dcd-item:first-child .dcd-tab { border-top: 1px solid var(--ink); }
+    .dcd-item:first-child .dcd-tab { border-top: 1px solid var(--line); }
     .dcd-item.is-active .dcd-tab::before { content: ''; position: absolute; left: -20px; top: 14px; bottom: 14px; width: 2px; background: var(--ink); }
     .dcd-ico { display: none; }
     .dcd-panel { grid-column: 2; grid-row: 1 / span 7; background: #fff; box-shadow: var(--shadow-elevated); align-self: start; }
