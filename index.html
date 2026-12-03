@@ -536,12 +536,12 @@
     <nav class="hidden lg:block" aria-label="Primary">
       <ul class="flex items-center gap-5 xl:gap-9">
         <li><a href="#about" class="hnav-link" data-nav="about">About</a></li>
-        <li><a href="#what-we-do" class="hnav-link" data-nav="what-we-do">What We Do</a></li>
         <li><a href="#focus" class="hnav-link" data-nav="focus">Focus</a></li>
-        <li><a href="#standards" class="hnav-link" data-nav="standards">Standards</a></li>
         <li><a href="#approach" class="hnav-link" data-nav="approach">Approach</a></li>
         <li><a href="#projects" class="hnav-link" data-nav="projects">Projects</a></li>
         <li><a href="#services" class="hnav-link" data-nav="services">Services</a></li>
+        <li><a href="#land" class="hnav-link" data-nav="land">Land</a></li>
+        <li><a href="#development" class="hnav-link" data-nav="development">Development</a></li>
         <li><a href="#founder" class="hnav-link" data-nav="founder">Founder</a></li>
       </ul>
     </nav>
@@ -555,15 +555,13 @@
   <div id="mnav" class="mnav lg:hidden">
     <nav class="max-w-[1320px] mx-auto px-5 md:px-6 lg:px-10 pt-2 pb-8 flex flex-col" aria-label="Mobile">
       <a href="#about" class="mnav-link"><span class="mnav-num">01</span>About Us</a>
-      <a href="#what-we-do" class="mnav-link"><span class="mnav-num">02</span>What We Do</a>
-      <a href="#focus" class="mnav-link"><span class="mnav-num">03</span>Our Focus</a>
-      <a href="#standards" class="mnav-link"><span class="mnav-num">04</span>World Standards</a>
-      <a href="#approach" class="mnav-link"><span class="mnav-num">05</span>Our Approach</a>
-      <a href="#projects" class="mnav-link"><span class="mnav-num">06</span>Projects</a>
-      <a href="#services" class="mnav-link"><span class="mnav-num">07</span>Services</a>
-      <a href="#land" class="mnav-link"><span class="mnav-num">08</span>Land Development</a>
-      <a href="#development" class="mnav-link"><span class="mnav-num">09</span>Data Center Development</a>
-      <a href="#founder" class="mnav-link"><span class="mnav-num">10</span>Founder</a>
+      <a href="#focus" class="mnav-link"><span class="mnav-num">02</span>Our Focus</a>
+      <a href="#approach" class="mnav-link"><span class="mnav-num">03</span>Our Approach</a>
+      <a href="#projects" class="mnav-link"><span class="mnav-num">04</span>Projects</a>
+      <a href="#services" class="mnav-link"><span class="mnav-num">05</span>Services</a>
+      <a href="#land" class="mnav-link"><span class="mnav-num">06</span>Land Development</a>
+      <a href="#development" class="mnav-link"><span class="mnav-num">07</span>Data Center Development</a>
+      <a href="#founder" class="mnav-link"><span class="mnav-num">08</span>Founder</a>
       <a href="#contact" class="btn btn-accent mt-8 sm:hidden">Contact</a>
     </nav>
   </div>
@@ -670,7 +668,7 @@
 </section>
 
 <!-- ================= 3. WHAT WE DO ================= -->
-<section id="what-we-do" class="module bg-stone !pt-4 md:!pt-6" aria-labelledby="wwd-title">
+<section id="what-we-do" data-nav-group="about" class="module bg-stone !pt-4 md:!pt-6" aria-labelledby="wwd-title">
   <div class="max-w-site mx-auto">
     <div class="text-center max-w-[900px] mx-auto">
       <h2 id="wwd-title" class="t-title h-section reveal d1">From an empty field to a working data center.</h2>
@@ -751,7 +749,7 @@
 </section>
 
 <!-- ================= 5. WORLD STANDARDS ================= -->
-<section id="standards" class="module dark-field grain text-white overflow-hidden" aria-labelledby="std-title">
+<section id="standards" data-nav-group="focus" class="module dark-field grain text-white overflow-hidden" aria-labelledby="std-title">
   <div class="relative z-[1] max-w-site mx-auto">
     <div class="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 lg:gap-20">
       <div>
@@ -1018,7 +1016,7 @@
 </section>
 
 <!-- ================= 9. LAND DEVELOPMENT ================= -->
-<section id="land" class="module bg-paper" data-nav-group="services" aria-labelledby="land-title">
+<section id="land" class="module bg-paper" aria-labelledby="land-title">
   <div class="max-w-site mx-auto">
     <div class="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-6 lg:gap-20 items-end">
       <h2 id="land-title" class="t-title h-section reveal d1">Land development for data centers.</h2>
@@ -1094,7 +1092,7 @@
 </section>
 
 <!-- ================= 10. DATA CENTER DEVELOPMENT ================= -->
-<section id="development" class="module bg-stone" data-nav-group="services" aria-labelledby="dcd-title">
+<section id="development" class="module bg-stone" aria-labelledby="dcd-title">
   <div class="max-w-site mx-auto">
     <div class="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-6 lg:gap-20 items-end">
       <h2 id="dcd-title" class="t-title h-section reveal d1">Data center development, end to end.</h2>
@@ -1367,17 +1365,15 @@
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-0 sm:gap-8 mt-8 sm:mt-10">
           <ul class="space-y-0 lg:space-y-6">
             <li><a href="#about" class="nav-link !text-white t-label">About Us</a></li>
-            <li><a href="#what-we-do" class="nav-link !text-white t-label">What We Do</a></li>
             <li><a href="#focus" class="nav-link !text-white t-label">Our Focus</a></li>
+            <li><a href="#approach" class="nav-link !text-white t-label">Our Approach</a></li>
           </ul>
           <ul class="space-y-0 lg:space-y-6">
-            <li><a href="#standards" class="nav-link !text-white t-label">World Standards</a></li>
-            <li><a href="#approach" class="nav-link !text-white t-label">Our Approach</a></li>
             <li><a href="#projects" class="nav-link !text-white t-label">Projects</a></li>
             <li><a href="#services" class="nav-link !text-white t-label">Services</a></li>
+            <li><a href="#land" class="nav-link !text-white t-label">Land Development</a></li>
           </ul>
           <ul class="space-y-0 lg:space-y-6 sm:border-l sm:border-white/15 sm:pl-8">
-            <li><a href="#land" class="nav-link !text-white t-label">Land Development</a></li>
             <li><a href="#development" class="nav-link !text-white t-label">DC Development</a></li>
             <li><a href="#founder" class="nav-link !text-white t-label">Founder</a></li>
             <li><a href="#contact" class="nav-link !text-white t-label">Contact</a></li>
