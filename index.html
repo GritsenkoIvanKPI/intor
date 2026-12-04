@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Intor — Investment in AI Data Center Infrastructure</title>
-<meta name="description" content="Intor finds powered land, builds modular data centers for AI and places their capacity under long-term contracts in the United States, Europe and the Middle East.">
+<meta name="description" content="Intor develops land and builds modular AI data centers with confirmed power, then contracts their capacity long term in the US, Canada, Europe and the UAE.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Intor">
 <meta name="theme-color" content="#14233a">
@@ -24,7 +24,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://gritsenkoivankpi.github.io/intor/">
 <meta property="og:title" content="Intor — The ground beneath intelligence">
-<meta property="og:description" content="Intor finds powered land, builds modular data centers for AI and places their capacity under long-term contracts in the United States, Europe and the Middle East.">
+<meta property="og:description" content="Intor develops land and builds modular AI data centers with confirmed power, then contracts their capacity long term in the US, Canada, Europe and the UAE.">
 <meta property="og:image" content="https://gritsenkoivankpi.github.io/intor/assets/img/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -34,7 +34,7 @@
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Intor — The ground beneath intelligence">
-<meta name="twitter:description" content="Intor finds powered land, builds modular data centers for AI and places their capacity under long-term contracts in the United States, Europe and the Middle East.">
+<meta name="twitter:description" content="Intor develops land and builds modular AI data centers with confirmed power, then contracts their capacity long term in the US, Canada, Europe and the UAE.">
 <meta name="twitter:image" content="https://gritsenkoivankpi.github.io/intor/assets/img/og-image.jpg">
 <meta name="twitter:image:alt" content="Intor — modular AI data center campus at blue hour">
 
@@ -50,12 +50,23 @@
       "url": "https://gritsenkoivankpi.github.io/intor/",
       "logo": "https://gritsenkoivankpi.github.io/intor/assets/icons/icon-512.png",
       "image": "https://gritsenkoivankpi.github.io/intor/assets/img/og-image.jpg",
-      "description": "Intor finds powered land, builds modular data centers for AI and places their capacity under long-term contracts in the United States, Europe and the Middle East.",
+      "description": "Intor develops land and builds modular AI data centers with confirmed power, then contracts their capacity long term in the US, Canada, Europe and the UAE.",
       "email": "info@intor.com",
       "slogan": "The ground beneath intelligence.",
-      "areaServed": ["United States", "Canada", "Europe", "United Arab Emirates"],
+      "areaServed": [{ "@type": "Country", "name": "United States" }, { "@type": "Country", "name": "Canada" }, { "@type": "Place", "name": "Europe" }, { "@type": "Country", "name": "United Arab Emirates" }],
       "knowsAbout": ["AI data centers", "Modular data centers", "Digital infrastructure investment", "Colocation", "Powered shell"],
       "founder": { "@id": "https://gritsenkoivankpi.github.io/intor/#founder" },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Data center development services",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Land development for data centers", "url": "https://gritsenkoivankpi.github.io/intor/#land", "description": "Site selection, power infrastructure, connectivity, engineering due diligence and permitting." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Data center development", "url": "https://gritsenkoivankpi.github.io/intor/#development", "description": "Design, power, cooling, IT infrastructure, construction, commissioning and operations." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sites with confirmed power", "url": "https://gritsenkoivankpi.github.io/intor/#services" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Documentation and cost control", "url": "https://gritsenkoivankpi.github.io/intor/#services" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Software, cloud and security", "url": "https://gritsenkoivankpi.github.io/intor/#services" } }
+        ]
+      },
       "contactPoint": { "@type": "ContactPoint", "contactType": "investor relations", "email": "info@intor.com", "availableLanguage": ["English"] }
     },
     {
@@ -79,32 +90,9 @@
 </script>
 
 <link rel="preload" as="image" href="assets/img/hero.jpg" fetchpriority="high">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        colors: {
-          ink: '#0b111c',
-          navy: { DEFAULT: '#14233a', deep: '#0c1727', soft: '#1d3150' },
-          steel: '#5d6672',
-          stone: '#eeeeec',
-          paper: '#f7f6f3',
-          line: '#dcdcd8',
-          oxford: '#2b4769',
-        },
-        fontFamily: {
-          serif: ['Newsreader', 'Georgia', 'serif'],
-          sans: ['"Hanken Grotesk"', 'Helvetica Neue', 'Arial', 'sans-serif'],
-        },
-        maxWidth: { site: '1200px' },
-      },
-    },
-  };
-</script>
+<link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
 <style>
   :root {
     --ink: #0b111c;
@@ -353,6 +341,13 @@
   }
   @media (prefers-reduced-motion: reduce) { .dcd-item.is-active .dcd-panel { animation: none; } }
 
+  /* Legal links */
+  .form-note a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; transition: color .3s; }
+  .form-note a:hover { color: var(--oxford); }
+  .form-note a:active { opacity: .6; }
+  .form-note a:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+  footer .legal button.foot-link { cursor: pointer; text-align: left; }
+
   /* Surfaces */
   .surface-elevated { background: #fff; box-shadow: var(--shadow-elevated); }
   .surface-floating { background: #fff; box-shadow: var(--shadow-floating); }
@@ -422,7 +417,7 @@
 
   /* Hero on phones: the whole first screen fits the viewport; the photo takes the height left over */
   @media (max-width: 767px) {
-    .hero-slider { display: flex; flex-direction: column; min-height: max(480px, calc(100vh - 73px)); min-height: max(480px, calc(100svh - 73px)); }
+    #heroSlider.hero-slider { display: flex; flex-direction: column; min-height: max(480px, calc(100vh - 73px)); min-height: max(480px, calc(100svh - 73px)); }
     .hero-slider .hs-media { flex: 1 1 auto; min-height: 170px; aspect-ratio: auto !important; }
     .hero-slider .hs-copy { flex: none; padding-top: 24px; padding-bottom: 28px; }
     .hero-slider .h-hero { font-size: 34px; line-height: 1.08; }
@@ -543,6 +538,9 @@
     .modal-close { top: 16px; right: 16px; }
   }
 </style>
+<link rel="stylesheet" href="assets/css/tailwind.css">
+<link rel="stylesheet" href="assets/css/consent.css">
+<script src="assets/js/consent.js" defer></script>
 </head>
 <body class="antialiased">
 
@@ -1351,7 +1349,7 @@
         </div>
       </div>
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 mt-10">
-        <p class="text-[12px] text-steel max-w-[320px] leading-[1.6]">Your details are used only to respond to your enquiry.</p>
+        <p class="form-note text-[12px] text-steel max-w-[320px] leading-[1.6]">Your details are used only to respond to your enquiry. See our <a href="privacy.html">Privacy Policy</a>.</p>
         <button type="submit" class="btn btn-dark">Send enquiry</button>
       </div>
       <p id="formOk" class="hidden t-serif text-[18px] text-navy mt-6 border-t border-line pt-5" role="status">Thank you. We have your message and will reply shortly.</p>
@@ -1400,9 +1398,11 @@
     </div>
     <div class="legal mt-16 pt-6 border-t border-white/15 flex flex-col md:flex-row md:flex-wrap md:items-center gap-x-6 gap-y-1 text-[11px] text-white/55">
       <span>&copy; <span id="yr">2026</span> Intor. All rights reserved.</span>
-      <a href="#" class="foot-link">Terms of Use</a>
-      <a href="#" class="foot-link">Privacy Policy</a>
-      <a href="#" class="foot-link">Cookies</a>
+      <a href="terms.html" class="foot-link">Terms of Use</a>
+      <a href="privacy.html" class="foot-link">Privacy Policy</a>
+      <a href="cookies.html" class="foot-link">Cookie Policy</a>
+      <a href="disclaimer.html" class="foot-link">Important Information</a>
+      <button type="button" class="foot-link" data-cc-open>Cookie settings</button>
       <span class="md:ml-auto">This website is for information only and does not constitute an offer of securities.</span>
     </div>
   </div>
